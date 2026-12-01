@@ -1,7 +1,7 @@
 // INput file must end in line break.
 
-constant INPUT_CAPACITY__COUNT_I := 10_000__count_i;
-constant INPUT_LARGEST__COUNT_I := 10_000__count_i;
+constant INPUT_CAPACITY__COUNT_I := 20_000__count_i;
+constant INPUT_LARGEST__COUNT_I := 20_000__count_i;
 
 procedure solve(void) {
     variable input__text[INPUT_CAPACITY__COUNT_I] := read_file("inputs/day01.txt");

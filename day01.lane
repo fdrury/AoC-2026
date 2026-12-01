@@ -1,0 +1,88 @@
+// INput file must end in line break.
+
+constant INPUT_CAPACITY__COUNT_I := 10_000__count_i;
+constant INPUT_LARGEST__COUNT_I := 10_000__count_i;
+
+procedure solve(void) {
+    variable input__text[INPUT_CAPACITY__COUNT_I] := read_file("inputs/day01.txt");
+    variable numbers__count_i_to_count_i_map[INPUT_CAPACITY__COUNT_I] range 0 .. INPUT_LARGEST__COUNT_I := {};
+    variable each__count_i_n range 0 .. INPUT_LARGEST__COUNT_I := 0;
+    variable check__count_i_n range 0 .. INPUT_LARGEST__COUNT_I := 0;
+
+    variable top_tally_key__count_i[3__count_i] range 0 .. INPUT_LARGEST__COUNT_I := {all := 0};
+    variable top_tally_value__count_i[3__count_i] range 0 .. INPUT_LARGEST__COUNT_I := {all := 0};
+
+    variable result__count_i range 0 .. (INPUT_LARGEST__COUNT_I * INPUT_LARGEST__COUNT_I * INPUT_LARGEST__COUNT_I) := 0;
+
+    // TODO: sort above
+    variable parse_result__count_i_n range 0 .. INPUT_LARGEST__COUNT_I := null;
+    variable rolling_each__count_i range 0 .. INPUT_LARGEST__COUNT_I := 0;
+    variable maybe_largest__count_i_n range 0 .. INPUT_LARGEST__COUNT_I := 0;
+
+    start loop_walk for symbol__character in input__text {
+        parse_result__count_i_n := symbol__character.parse_integer();
+        start context_line_break if symbol__character == "\n" {
+            each__count_i_n := rolling_each__count_i;
+            rolling_each__count_i := 0;
+            leave context_line_break;
+        } else if parse_result__count_i_n is not null {
+            rolling_each__count_i := (rolling_each__count_i * 10__count_i) + parse_result__count_i_n;
+            restart loop_walk;
+        } else {
+            // TODO: Something is null. Bad things are happening.
+            leave context_line_break;
+        } end context_line_break
+        // TODO: can I remove the nullable and nest_1?
+        start context_nest_1 if each__count_i_n is not null {
+            check__count_i_n := numbers__count_i_to_count_i_map[each__count_i_n];
+            start context_nest_2 if check__count_i_n is not null {
+                numbers__count_i_to_count_i_map[each__count_i_n] := check__count_i_n + 1__count_i;
+                leave context_nest_2;
+            } else {
+                numbers__count_i_to_count_i_map[each__count_i_n] := 1__count_i;
+                leave context_nest_2;
+            } end context_nest_2
+            leave context_nest_1;
+        } end context_nest_1
+        restart loop_walk;
+    } end loop_walk
+
+    start loop_analyze for key__count_i in numbers__count_i_to_count_i_map {
+        maybe_largest__count_i_n := numbers__count_i_to_count_i_map[key__count_i];
+        start context_new_largest if (maybe_largest__count_i_n is not null) and (maybe_largest__count_i_n >= top_tally_value__count_i[first]) {
+            top_tally_value__count_i[first + 2__count_i] := top_tally_value__count_i[first + 1__count_i];
+            top_tally_value__count_i[first + 1__count_i] := top_tally_value__count_i[first];
+            top_tally_value__count_i[first] := maybe_largest__count_i_n;
+            
+            top_tally_key__count_i[first + 2__count_i] := top_tally_key__count_i[first + 1__count_i];
+            top_tally_key__count_i[first + 1__count_i] := top_tally_key__count_i[first];
+            top_tally_key__count_i[first] := key__count_i;
+            
+            leave context_new_largest;
+        } else if (maybe_largest__count_i_n is not null) and (maybe_largest__count_i_n >= top_tally_value__count_i[first + 1__count_i]) {
+            top_tally_value__count_i[first + 2__count_i] := top_tally_value__count_i[first + 1__count_i];
+            top_tally_value__count_i[first + 1__count_i] := maybe_largest__count_i_n;
+            
+            top_tally_key__count_i[first + 2__count_i] := top_tally_key__count_i[first + 1__count_i];
+            top_tally_key__count_i[first + 1__count_i] := key__count_i;
+            
+            leave context_new_largest;
+        } else if (maybe_largest__count_i_n is not null) and (maybe_largest__count_i_n >= top_tally_value__count_i[first + 2__count_i]) {
+            top_tally_value__count_i[first + 2__count_i] := maybe_largest__count_i_n;
+            
+            top_tally_key__count_i[first + 2__count_i] := key__count_i;
+            
+            leave context_new_largest;
+        } else {
+            // Do nothing: we only care aout large non-null.
+            leave context_new_largest;
+        } end context_new_largest
+
+        restart loop_analyze;
+    } end loop_analyze
+
+    result__count_i := top_tally_key__count_i[first] * top_tally_key__count_i[first + 1__count_i] * top_tally_key__count_i[first + 2__count_i];
+
+    write_output("{result__count_i}\n");
+    return;
+}

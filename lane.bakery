@@ -1,0 +1,7 @@
+project aoc {
+    lane: "0.0.1",
+}
+
+program day01 {
+    main: solve,
+}

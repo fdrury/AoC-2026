@@ -1,0 +1,91 @@
+constant INPUT_CAPACITY__COUNT_I := 10_000__count_i;
+constant MAX_DISTANCE__COUNT_I := 10_000__count_i;
+
+procedure solve(void) {
+    variable distance__count_i range 0 .. MAX_DISTANCE__COUNT_I := 0;
+    variable input__text[INPUT_CAPACITY__COUNT_I] := read_file("inputs/day02part2_sample_1.txt");
+
+    variable r__count_i range 0 .. INPUT_CAPACITY__COUNT_I := 0;
+    variable o__count_i range 0 .. INPUT_CAPACITY__COUNT_I := 0;
+    variable y__count_i range 0 .. INPUT_CAPACITY__COUNT_I := 0;
+    variable g__count_i range 0 .. INPUT_CAPACITY__COUNT_I := 0;
+    variable b__count_i range 0 .. INPUT_CAPACITY__COUNT_I := 0;
+    variable v__count_i range 0 .. INPUT_CAPACITY__COUNT_I := 0;
+
+    start loop_walk for symbol__character in input__text {
+        start context_sort if symbol__character == "r" {
+            r__count_i := r__count_i + 1__count_i;
+            leave context_sort;
+        } else if symbol__character == "o" {
+            o__count_i := o__count_i + 1__count_i;
+            leave context_sort;
+        } else if symbol__character == "y" {
+            y__count_i := y__count_i + 1__count_i;
+            leave context_sort;
+        } else if symbol__character == "g" {
+            g__count_i := g__count_i + 1__count_i;
+            leave context_sort;
+        } else if symbol__character == "b" {
+            b__count_i := b__count_i + 1__count_i;
+            leave context_sort;
+        } else if symbol__character == "v" {
+            v__count_i := v__count_i + 1__count_i;
+            leave context_sort;
+        } else {
+            // Do nothing
+            leave context_sort;
+        } end context_sort
+
+        restart loop_walk;
+    } end loop_walk
+
+    // TODO: This doesn't work.
+    // start context_limits if v__count_i > 0 {
+    //     distance__count_i := distance__count_i + 5__count_i;
+    //     leave context_limits;
+    // } else if b__count_i > 0 {
+    //     distance__count_i := distance__count_i + 4__count_i;
+    //     leave context_limits;
+    // } else if g__count_i > 0 {
+    //     distance__count_i := distance__count_i + 3__count_i;
+    //     leave context_limits;
+    // } else if y__count_i > 0 {
+    //     distance__count_i := distance__count_i + 2__count_i;
+    //     leave context_limits;
+    // } else if o__count_i > 0 {
+    //     distance__count_i := distance__count_i + 1__count_i;
+    //     leave context_limits;
+    // } else {
+    //     // Nothing to add.
+    //     leave context_limits;
+    // } end context_limits
+    variable offset__index_i = 0;
+
+    start context_r if r__count_i > 0 {
+        distance__count_i := 6__count_i * (r__count_i - 1__count_i);
+        leave context_r;
+    } end context_r
+    start context_o if o__count_i > 0 {
+        distance__count_i := 6__count_i * (o__count_i - 1__count_i);
+        leave context_o;
+    } end context_o
+    start context_y if y__count_i > 0 {
+        distance__count_i := 6__count_i * (y__count_i - 1__count_i);
+        leave context_y;
+    } end context_y
+    start context_g if r__count_i > 0 {
+        distance__count_i := 6__count_i * (g__count_i - 1__count_i);
+        leave context_g;
+    } end context_g
+    start context_b if r__count_i > 0 {
+        distance__count_i := 6__count_i * (b__count_i - 1__count_i);
+        leave context_b;
+    } end context_b
+    start context_v if r__count_i > 0 {
+        distance__count_i := 6__count_i * (v__count_i - 1__count_i);
+        leave context_v;
+    } end context_v
+
+    write_output("\nresult: {distance__count_i}\n");
+    return;
+}

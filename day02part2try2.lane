@@ -1,0 +1,90 @@
+constant INPUT_CAPACITY__COUNT_I := 10_000__count_i;
+constant MAX_DISTANCE__COUNT_I := 10_000__count_i;
+
+procedure solve(void) {
+    constant WAYPOINT__TEXT := "roygbv";
+    constant WAYPOINT_TEXT__COUNT_I := 6__count_i;
+    variable distance__count_i range 0 .. MAX_DISTANCE__COUNT_I := 0;
+    variable previous__index_i range 0 .. WAYPOINT_TEXT__COUNT_I := 0;
+    variable input__text[INPUT_CAPACITY__COUNT_I] := read_file("inputs/day02.txt");
+    variable sorted__text[INPUT_CAPACITY__COUNT_I] := "";
+
+    variable r__count_i range 0 .. INPUT_CAPACITY__COUNT_I := 0;
+    variable o__count_i range 0 .. INPUT_CAPACITY__COUNT_I := 0;
+    variable y__count_i range 0 .. INPUT_CAPACITY__COUNT_I := 0;
+    variable g__count_i range 0 .. INPUT_CAPACITY__COUNT_I := 0;
+    variable b__count_i range 0 .. INPUT_CAPACITY__COUNT_I := 0;
+    variable v__count_i range 0 .. INPUT_CAPACITY__COUNT_I := 0;
+
+    start loop_walk for symbol__character in input__text {
+        start context_sort if symbol__character == "r" {
+            r__count_i := r__count_i + 1__count_i;
+            leave context_sort;
+        } else if symbol__character == "o" {
+            o__count_i := o__count_i + 1__count_i;
+            leave context_sort;
+        } else if symbol__character == "y" {
+            y__count_i := y__count_i + 1__count_i;
+            leave context_sort;
+        } else if symbol__character == "g" {
+            g__count_i := g__count_i + 1__count_i;
+            leave context_sort;
+        } else if symbol__character == "b" {
+            b__count_i := b__count_i + 1__count_i;
+            leave context_sort;
+        } else if symbol__character == "v" {
+            v__count_i := v__count_i + 1__count_i;
+            leave context_sort;
+        } else {
+            // Do nothing
+            leave context_sort;
+        } end context_sort
+
+        restart loop_walk;
+    } end loop_walk
+
+    start loop_r if loop_r.restarts() < r__count_i {
+        sorted__text := "{sorted__text}r";
+        restart loop_r;
+    } end loop_r
+    start loop_v if loop_v.restarts() < v__count_i {
+        sorted__text := "{sorted__text}v";
+        restart loop_v;
+    } end loop_v
+    start loop_b if loop_b.restarts() < b__count_i {
+        sorted__text := "{sorted__text}b";
+        restart loop_b;
+    } end loop_b
+    start loop_g if loop_g.restarts() < g__count_i {
+        sorted__text := "{sorted__text}g";
+        restart loop_g;
+    } end loop_g
+    start loop_y if loop_y.restarts() < y__count_i {
+        sorted__text := "{sorted__text}y";
+        restart loop_y;
+    } end loop_y
+    start loop_o if loop_o.restarts() < o__count_i {
+        sorted__text := "{sorted__text}o";
+        restart loop_o;
+    } end loop_o
+
+    start loop_walk for symbol__character in sorted__text {
+        constant NEXT__INDEX_I_N := WAYPOINT__TEXT.find(symbol__character);
+        start context_null_check if NEXT__INDEX_I_N is not null {
+            constant DIFFERENCE__COUNT_I := NEXT__INDEX_I_N - previous__index_i;
+            start context_summation if DIFFERENCE__COUNT_I <= 0 {
+                distance__count_i := distance__count_i + WAYPOINT_TEXT__COUNT_I;
+                leave context_summation;
+            } end context_summation
+            distance__count_i := distance__count_i + DIFFERENCE__COUNT_I;
+            // write_output("{distance__count_i}, ");
+            previous__index_i := NEXT__INDEX_I_N;
+            leave context_null_check;
+        } end context_null_check
+
+        restart loop_walk;
+    } end loop_walk
+
+    write_output("\nresult: {distance__count_i}\n");
+    return;
+}

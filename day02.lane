@@ -1,0 +1,30 @@
+constant INPUT_CAPACITY__COUNT_I := 10_000__count_i;
+constant MAX_DISTANCE__COUNT_I := 10_000__count_i;
+
+procedure solve(void) {
+    constant WAYPOINT__TEXT := "roygbv";
+    constant WAYPOINT_TEXT__COUNT_I := 6__count_i;
+    variable distance__count_i range 0 .. MAX_DISTANCE__COUNT_I := 0;
+    variable previous__index_i range 0 .. WAYPOINT_TEXT__COUNT_I := 0;
+    variable input__text[INPUT_CAPACITY__COUNT_I] := read_file("inputs/day02.txt");
+
+    start loop_walk for symbol__character in input__text {
+        constant NEXT__INDEX_I_N := WAYPOINT__TEXT.find(symbol__character);
+        start context_null_check if NEXT__INDEX_I_N is not null {
+            constant DIFFERENCE__COUNT_I := NEXT__INDEX_I_N - previous__index_i;
+            start context_summation if DIFFERENCE__COUNT_I <= 0 {
+                distance__count_i := distance__count_i + WAYPOINT_TEXT__COUNT_I;
+                leave context_summation;
+            } end context_summation
+            distance__count_i := distance__count_i + DIFFERENCE__COUNT_I;
+            write_output("{distance__count_i}, ");
+            previous__index_i := NEXT__INDEX_I_N;
+            leave context_null_check;
+        } end context_null_check
+
+        restart loop_walk;
+    } end loop_walk
+
+    write_output("\nresult: {distance__count_i}\n");
+    return;
+}

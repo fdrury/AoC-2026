@@ -9,3 +9,15 @@ program day01 {
 program day01part2 {
     main: solve,
 }
+
+program day02 {
+    main: solve,
+}
+
+program day02part2 {
+    main: solve,
+}
+
+program day02part2try2 {
+    main: solve,
+}

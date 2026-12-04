@@ -21,3 +21,7 @@ program day02part2 {
 program day02part2try2 {
     main: solve,
 }
+
+program day03 {
+    main: solve,
+}

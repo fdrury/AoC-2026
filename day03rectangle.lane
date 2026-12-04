@@ -1,0 +1,50 @@
+constant INPUT_CAPACITY__COUNT_I := 10_000__count_i;
+
+// Line endings are \r\n
+
+procedure solve(void) {
+    variable input__text[INPUT_CAPACITY__COUNT_I] := read_file("inputs/day03/sample_1_4.txt");
+    constant COLUMNS__INDEX_I_N := input__text.find("\n");
+    start context_valid if COLUMNS__INDEX_I_N is not null {
+        constant COLUMNS__COUNT_I := to_count(COLUMNS__INDEX_I_N);
+        constant ROWS__COUNT_I := (input__text.used() / COLUMNS__COUNT_I).round_toward_zero();
+        variable squares__count_i range 0 .. 10_000__count_i := 0;
+
+        start loop_walk for symbol__character in input__text {
+            start context_square if (symbol__character == "#") and ((loop_walk.restarts() rem COLUMNS__COUNT_I) != COLUMNS__COUNT_I) {
+                constant TOP_LEFT__COUNT_I := loop_walk.restarts();
+                constant CURRENT_COLUMN__COUNT_I := (loop_walk.restarts() rem COLUMNS__COUNT_I) + 1__count_i;
+                constant CURRENT_ROW__COUNT_I := (loop_walk.restarts() / COLUMNS__COUNT_I).round_toward_zero() + 1__count_i;
+
+                start loop_top_right if (loop_top_right.restarts() + 1__count_i) < (COLUMNS__COUNT_I - CURRENT_COLUMN__COUNT_I) {
+                    constant TOP_RIGHT__COUNT_I := loop_walk.restarts() + loop_top_right.restarts() + 1__count_i;
+                    constant TOP_RIGHT__CHARACTER := input__text[first + TOP_RIGHT__COUNT_I];
+                    
+                    start context_bottom if TOP_RIGHT__CHARACTER == "#" {
+                        start loop_search_down if (loop_search_down.restarts() + 1__count_i) < (ROWS__COUNT_I - CURRENT_ROW__COUNT_I) {
+                            start context_add_square if (input__text[first + TOP_LEFT__COUNT_I + (COLUMNS__COUNT_I * loop_search_down.restarts())] == "#") and
+                                    (input__text[first + TOP_RIGHT__COUNT_I + (COLUMNS__COUNT_I * loop_search_down.restarts())] == "#") {
+                                squares__count_i := squares__count_i + 1__count_i;
+                                leave context_add_square;
+                            } end context_add_square;
+
+                            restart loop_search_down;
+                        } end loop_search_down;
+
+                        leave context_bottom;
+                    } end context_bottom;
+
+                    restart loop_top_right;
+                } end loop_top_right;
+
+                leave context_square;
+            } end context_square;
+
+            restart loop_walk;
+        } end loop_walk;
+
+        write_output("result: {squares__count_i}\n");
+        leave context_valid;
+    } end context_valid;
+    return;
+}
